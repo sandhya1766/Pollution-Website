@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Guardians - Premium Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Full Screen Background Video -->
+    <video autoplay loop muted playsinline class="bg-video">
+        <source src="background.mp4" type="video/mp4">
+    </video>
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <!-- Epic Glass Navbar -->
+    <nav class="navbar glass-panel">
+        <div class="logo">🌍 Eco Guardians</div>
+        <ul class="nav-links">
+            <li><a href="#water">Water</a></li>
+            <li><a href="#air">Air</a></li>
+            <li><a href="#noise">Noise</a></li>
+            <li><a href="#missions" onclick="alert('Missions feature unlocking soon! Stay green! 🌱')">Missions</a></li>
+            <li><a href="#achievements" onclick="alert('Achievements unlocking soon! Keep exploring! 🏆')">Achievements</a></li>
+        </ul>
+        <div class="user-profile">
+            <span class="user-name" id="user-display">Loading Hero...</span>
+            <button class="logout-btn" onclick="logout()">LOGOUT</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        
+        <!-- Premium Hero Banner -->
+        <section class="top-banner glass-panel">
+            <div class="banner-content">
+                <div class="banner-text">
+                    <h2>Your actions can save the planet!</h2>
+                    <p>Learn how pollution affects our world and earn epic rewards by making green choices daily.</p>
+                </div>
+                <div class="banner-visual frame-glow">
+                    <!-- Autoplay video tag. Falls back to pure CSS emojis if src is unlinked! -->
+                    <video autoplay loop muted playsinline class="banner-video">
+                        <source src="planet.mp4" type="video/mp4">
+                    </video>
+                    <div class="world-anim fallback-anim hidden-if-video">
+                        <div class="half-dirty">🏭 🧪 🔊</div>
+                        <div class="half-clean">🌳 💧 😌</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Holographic AI Motivation Box -->
+        <section class="ai-motivation glass-panel">
+            <div class="ai-avatar pulse-glow">🤖</div>
+            <div class="ai-message" id="ai-message">
+                Analyzing planetary data...
+            </div>
+        </section>
+
+        <!-- Epic Mission Map -->
+        <section class="mission-map map-glass">
+            <div class="map-bg">
+                <!-- Glowing map path SVG -->
+                <svg class="map-path" viewBox="0 0 1000 400" preserveAspectRatio="none">
+                    <!-- Dynamic curved path -->
+                    <path d="M 150 250 Q 300 350 450 200 T 700 250 T 850 150" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="8" stroke-dasharray="20 20" stroke-linecap="round"/>
+                </svg>
+                
+                <h3 class="map-title glass-badge">Coral Sea Mission Log 🗺️</h3>
+
+                <!-- Active Level Nodes with Glow Effects -->
+                
+                <div id="water" class="level-node active" style="left: 15%; top: 62%;" onclick="openPopup('water')">
+                    <div class="level-icon">🌊</div>
+                    <div class="level-label">1. Water Cleanup</div>
+                    <div class="stars">⭐⭐⭐</div>
+                </div>
+
+                <div id="air" class="level-node active" style="left: 45%; top: 50%;" onclick="window.location.href='air.html'">
+                    <div class="level-icon">💨</div>
+                    <div class="level-label">2. Air Filters</div>
+                    <div class="stars">⭐⭐<span class="empty-star">⭐</span></div>
+                </div>
+
+                <div id="noise" class="level-node active" style="left: 70%; top: 62%;" onclick="openPopup('noise')">
+                    <div class="level-icon">🕊️</div>
+                    <div class="level-label">3. Noise Control</div>
+                    <div class="stars">⭐<span class="empty-star">⭐</span><span class="empty-star">⭐</span></div>
+                </div>
+
+                <!-- Locked Node -->
+                <div class="level-node locked" style="left: 88%; top: 37%;" onclick="alert('Unlock previous levels to explore the Black Reef!')">
+                    <div class="level-icon">🔒</div>
+                    <div class="level-label">4. Plastic Waste</div>
+                    <div class="stars">⬛⬛⬛</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Stunning Video Modal Overlay -->
+    <div class="modal-overlay" id="popup-modal">
+        <div class="modal glass-panel epic-modal">
+            <button class="close-btn glow-btn" onclick="closePopup()">✖</button>
+            <div id="modal-content">
+                <!-- Injected via Script -->
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

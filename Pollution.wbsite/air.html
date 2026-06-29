@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Monitor - Eco Guardians</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="air.css">
+</head>
+<body>
+    <!-- Background Video -->
+    <video autoplay loop muted playsinline class="bg-video">
+        <source src="air_bg.mp4" type="video/mp4">
+    </video>
+
+    <!-- Glass Navbar -->
+    <nav class="navbar glass-panel" style="border-radius:0 0 20px 20px;">
+        <div class="logo">🌍 Eco Guardians</div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html" style="background:var(--primary-green); border:none;">⬅️ Back to Map</a></li>
+        </ul>
+        <div class="user-profile">
+            <span class="user-name" id="user-display">Loading...</span>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        
+        <!-- Top Hero Section -->
+        <section class="hero-section glass-panel">
+            <div class="hero-content">
+                <h2>Air Quality Monitor 🌬️</h2>
+                <p>Let's check how clean your air is!</p>
+            </div>
+            <!-- Beautiful representation comparing trees vs smoke -->
+            <div class="hero-visual">
+                <div class="scene clean-scene">🌳 Clean Air</div>
+                <div class="scene dirty-scene">🏭 Polluted Air</div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Split Layout -->
+        <div class="grid-layout">
+            
+            <!-- Left Column: Data & Graph -->
+            <div class="left-col">
+                <!-- AQI Monitor -->
+                <div class="aqi-card glass-panel" id="aqi-card">
+                    <h3>Current AQI Data</h3>
+                    <div class="aqi-meter">
+                        <svg viewBox="0 0 100 50" class="gauge">
+                            <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="12"></path>
+                            <!-- The line that fills up -->
+                            <path class="gauge-fill" id="gauge-fill" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="12"></path>
+                        </svg>
+                        <div class="aqi-value" id="aqi-val">0</div>
+                    </div>
+                    <div class="aqi-status" id="aqi-status">
+                        <span id="aqi-emoji">⏱️</span> <span id="aqi-text">Loading...</span>
+                    </div>
+                    <p class="aqi-desc" id="aqi-desc">...</p>
+                </div>
+
+                <!-- Trend Graph -->
+                <div class="graph-card glass-panel">
+                    <h3>Weekly Air Trend</h3>
+                    <canvas id="aqiChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Column: Edu & AI -->
+            <div class="right-col">
+                <!-- AI Suggestion HUD -->
+                <div class="ai-box glass-panel" id="ai-box">
+                    <div class="ai-avatar pulse-glow">🤖</div>
+                    <div class="ai-text">
+                        <strong>Hey Eco Guardian!</strong><br>
+                        <span id="ai-suggestion">Analyzing the air status...</span>
+                    </div>
+                </div>
+
+                <!-- Educational Section -->
+                <div class="edu-box glass-panel">
+                    <h3>Why Reduce Air Pollution?</h3>
+                    <ul class="edu-list">
+                        <li><span>🌬️</span> Clean air keeps our lungs healthy and strong!</li>
+                        <li><span>😷</span> Dirty air causes coughing and breathing problems.</li>
+                        <li><span>🌍</span> It protects plants, animals, and the whole Earth.</li>
+                    </ul>
+                </div>
+
+                <!-- Fun Fact -->
+                <div class="fact-box">
+                    <h3>Did You Know?</h3>
+                    <div class="fact-content">
+                        🌳 <strong>Trees are Earth's lungs!</strong> They drink up bad air (CO2) and breathe out fresh oxygen!
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="air.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Eco Guardians</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="tree tree-1">🌳</div>
+        <div class="tree tree-2">🌳</div>
+        <div class="floating-icon icon-1">🌱</div>
+        <div class="floating-icon icon-2">💧</div>
+        <div class="floating-icon icon-3">🌬️</div>
+        <div class="floating-icon icon-4">🔊</div>
+    </div>
+
+    <div class="card-container">
+        <div class="card">
+            <div class="header">
+                <h1>Welcome Eco Guardian 🌍</h1>
+                <p>Start your mission to save the planet!</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="active-form">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" placeholder="Guardian Email" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Secret Password" required>
+                </div>
+                <button type="submit" class="primary-btn">Start Mission 🚀</button>
+                <p class="toggle-text">New Guardian? <span onclick="toggleForm()">Sign Up</span></p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="hidden-form">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Hero Name" required>
+                </div>
+                <div class="input-group">
+                    <label>Age</label>
+                    <input type="number" id="signup-age" placeholder="Your Age" min="11" max="16" required>
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="signup-email" placeholder="Guardian Email" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="signup-password" placeholder="Min 6 characters" minlength="6" required>
+                </div>
+                <button type="submit" class="primary-btn">Join the Mission 🚀</button>
+                <p class="toggle-text">Already a Guardian? <span onclick="toggleForm()">Login</span></p>
+            </form>
+
+            <div class="message" id="alert-message"></div>
+            
+            <p class="motivational-text">Every small action makes Earth better 🌱</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
